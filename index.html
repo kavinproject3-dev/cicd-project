@@ -4,39 +4,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Introduction to DevOps</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>DevSecOps | Modern Cloud Security</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
     background: #080d1b;
     color: white;
+    line-height: 1.6;
 }
 
 header {
-    background: #101a30;
-    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 22px 8%;
+    background: #10182a;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 10;
 }
 
 .logo {
-    font-size: 27px;
+    font-size: 26px;
     font-weight: bold;
-    color: #5ee7f5;
+    color: #38bdf8;
 }
 
 nav a {
@@ -47,37 +49,261 @@ nav a {
 }
 
 nav a:hover {
-    color: #5ee7f5;
+    color: #38bdf8;
 }
 
 .hero {
-    min-height: 90vh;
+    min-height: 85vh;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    padding: 70px 8%;
-    background: linear-gradient(120deg, #101a30, #35246c, #075b70);
-}
-
-.hero-content {
-    max-width: 700px;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at top, #16345c, #080d1b 65%);
 }
 
 .hero h1 {
-    font-size: 55px;
-    line-height: 1.2;
-    margin-bottom: 25px;
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #5ee7f5;
+    color: #38bdf8;
 }
 
 .hero p {
+    max-width: 650px;
+    color: #cbd5e1;
     font-size: 18px;
-    color: #d1d5e5;
-    line-height: 1.8;
+    margin-bottom: 30px;
 }
 
 .btn {
     display: inline-block;
-    margin-top:
+    padding: 13px 28px;
+    background: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0284c7;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #38bdf8;
+}
+
+.about {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #111c30;
+    padding: 30px;
+    border: 1px solid #233650;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 30px #0ea5e922;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #cbd5e1;
+}
+
+.tools {
+    background: #0d1526;
+}
+
+.tool-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tool {
+    padding: 15px 25px;
+    background: #17243a;
+    border: 1px solid #2c4564;
+    border-radius: 8px;
+    color: #7dd3fc;
+    font-weight: bold;
+}
+
+.pipeline {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    text-align: center;
+}
+
+.step {
+    padding: 22px 10px;
+    background: #111c30;
+    border-radius: 10px;
+    border-bottom: 3px solid #0ea5e9;
+}
+
+.step strong {
+    display: block;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #10182a;
+    color: #94a3b8;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DevSecOps</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#tools">Tools</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Build. Secure. <span>Deploy.</span></h1>
+    <p>
+        Transforming software delivery with modern DevSecOps practices.
+        Automate CI/CD pipelines, integrate security, and deploy applications
+        confidently to the cloud.
+    </p>
+    <a href="#about" class="btn">Explore Project</a>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About <span>DevSecOps</span></h2>
+    <p class="about">
+        DevSecOps integrates development, security, and operations into
+        one continuous workflow. Our project demonstrates automated
+        application delivery with security checks at every stage,
+        helping teams build reliable and secure software faster.
+    </p>
+</section>
+
+<section id="pipeline">
+    <h2 class="section-title">Our CI/CD <span>Pipeline</span></h2>
+    <div class="pipeline">
+        <div class="step"><strong>01</strong>Code</div>
+        <div class="step"><strong>02</strong>GitHub</div>
+        <div class="step"><strong>03</strong>Build</div>
+        <div class="step"><strong>04</strong>Security Scan</div>
+        <div class="step"><strong>05</strong>Docker</div>
+        <div class="step"><strong>06</strong>Deploy</div>
+    </div>
+</section>
+
+<section class="tools" id="tools">
+    <h2 class="section-title">Technologies <span>We Use</span></h2>
+    <div class="tool-list">
+        <div class="tool">AWS EC2</div>
+        <div class="tool">Git & GitHub</div>
+        <div class="tool">GitHub Actions</div>
+        <div class="tool">Docker</div>
+        <div class="tool">Semgrep</div>
+        <div class="tool">Linux</div>
+        <div class="tool">HTML & CSS</div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Why <span>DevSecOps?</span></h2>
+    <div class="cards">
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Faster Delivery</h3>
+            <p>Automate software build and deployment processes to deliver applications faster.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>Better Security</h3>
+            <p>Integrate automated security scanning into the development pipeline.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>Cloud Deployment</h3>
+            <p>Deploy containerized applications using cloud infrastructure.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔄</div>
+            <h3>Continuous Integration</h3>
+            <p>Automatically test and validate code whenever changes are pushed.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 DevSecOps Project | Built with HTML & CSS</p>
+    <p>Build Secure. Deploy Faster. Innovate Better.</p>
+</footer>
+
+</body>
+</html>
