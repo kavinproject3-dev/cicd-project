@@ -1,13 +1,83 @@
-@'
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DevSecOps Project</title>
-</head>
-<body>
-    <h1>Welcome to DevSecOps Pipeline</h1>
-    <h2>Successfully deployed on AWS EC2!</h2>
-    <p>Security checks: Gitleaks, Semgrep and Trivy</p>
-</body>
-</html>
-'@ | Set-Content index.html
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to DevOps</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080d1b;
+    color: white;
+}
+
+header {
+    background: #101a30;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #5ee7f5;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #5ee7f5;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #101a30, #35246c, #075b70);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #5ee7f5;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #d1d5e5;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top:
